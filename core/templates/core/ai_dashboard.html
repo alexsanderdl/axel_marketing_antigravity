@@ -1,0 +1,107 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="h-full flex flex-col bg-white dark:bg-slate-800/50 rounded-xl shadow-sm overflow-hidden border border-slate-200 dark:border-slate-700 transition-colors duration-300">
+    <!-- Header -->
+    <div class="bg-slate-600 dark:bg-slate-900 p-4 text-white flex justify-between items-center transition-colors duration-300">
+        <div>
+            <h2 class="text-xl font-semibold flex items-center gap-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Agente de Inteligência (Gemini AI)
+            </h2>
+            <p class="text-slate-100 dark:text-slate-200 text-sm mt-1">Pergunte sobre seus dados de marketing, vendas e financeiro.</p>
+        </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div id="chat-container" class="flex-1 p-6 overflow-y-auto bg-slate-50 dark:bg-slate-900/50 flex flex-col gap-4 transition-colors duration-300">
+        <!-- Initial Message -->
+        <div class="flex items-start gap-3 w-3/4">
+            <div class="w-8 h-8 rounded-full bg-slate-600 dark:bg-slate-500 flex items-center justify-center text-white font-bold shrink-0">IA</div>
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 transition-colors duration-300">
+                Olá! Sou seu Agente de Inteligência. Já analisei as métricas de ROAS, CAC e as reuniões agendadas. O que você gostaria de saber sobre o desempenho do seu negócio?
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="p-4 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
+        <form id="chat-form" class="flex gap-2 relative">
+            <input type="text" id="chat-input" placeholder="Ex: Qual foi o nosso CAC este mês?" 
+                class="flex-1 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 rounded-full py-3 px-6 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-colors duration-300">
+            <button type="submit" id="send-btn" class="bg-slate-600 dark:bg-slate-500 text-white rounded-full p-3 hover:bg-slate-700 dark:hover:bg-slate-600 transition-colors absolute right-1 top-1 bottom-1 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatContainer = document.getElementById('chat-container');
+    const sendBtn = document.getElementById('send-btn');
+
+    function appendMessage(message, isUser = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `flex items-start gap-3 w-3/4 ${isUser ? 'ml-auto flex-row-reverse' : ''}`;
+        
+        const avatar = document.createElement('div');
+        avatar.className = `w-8 h-8 rounded-full flex items-center justify-center text-white font-bold shrink-0 ${isUser ? 'bg-slate-800 dark:bg-slate-600' : 'bg-slate-600 dark:bg-slate-500'}`;
+        avatar.textContent = isUser ? 'EU' : 'IA';
+        
+        const bubble = document.createElement('div');
+        bubble.className = `p-4 rounded-2xl shadow-sm border transition-colors duration-300 ${
+            isUser ? 'bg-slate-800 dark:bg-slate-700 text-white rounded-tr-none border-slate-800 dark:border-slate-600' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none border-slate-200 dark:border-slate-700'
+        }`;
+        
+        // Simple markdown parsing for bold text
+        const formattedMsg = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+        bubble.innerHTML = formattedMsg;
+
+        msgDiv.appendChild(avatar);
+        msgDiv.appendChild(bubble);
+        chatContainer.appendChild(msgDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        // User message
+        appendMessage(message, true);
+        chatInput.value = '';
+        chatInput.disabled = true;
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+
+        try {
+            const response = await fetch('/api/ai/chat/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Note: In production add CSRF token if not using APIView with AllowAny
+                },
+                body: JSON.stringify({ message })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                appendMessage(data.response);
+            } else {
+                appendMessage(`**Erro:** ${data.error || 'Ocorreu um erro ao processar sua solicitação.'}`);
+            }
+        } catch (error) {
+            appendMessage(`**Erro de Conexão:** Não foi possível contactar o servidor.`);
+        } finally {
+            chatInput.disabled = false;
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>';
+            chatInput.focus();
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'core/base.html' %}
+
+{% block header_title %}Performance de Marketing{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Investimento Total</span>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1" id="mkt-total-spend">R$ 0,00</h3>
+    </div>
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">ROAS Médio</span>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1" id="mkt-avg-roas">0.00x</h3>
+    </div>
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Melhor Campanha</span>
+        <h3 class="text-lg font-bold text-slate-600 dark:text-slate-400 mt-1 truncate" id="mkt-best-camp">Carregando...</h3>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm mb-8">
+    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Tendência de Investimento</h4>
+    <div class="h-64">
+        <canvas id="marketingChart"></canvas>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden transition-colors duration-300">
+    <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Detalhamento por Campanha</h3>
+        <a href="/admin/marketing/campaign/add/" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 shadow-lg shadow-slate-500/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Nova Campanha
+        </a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
+                    <th class="px-6 py-4">Campanha</th>
+                    <th class="px-6 py-4 text-center">Status</th>
+                    <th class="px-6 py-4">Investimento</th>
+                    <th class="px-6 py-4 text-center">Cliques</th>
+                    <th class="px-6 py-4 text-center">Conversões</th>
+                    <th class="px-6 py-4 text-center">ROAS</th>
+                    <th class="px-6 py-4 text-right">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
+                {% for campaign in campaigns %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                    <td class="px-6 py-4">
+                        <div class="font-medium text-slate-900 dark:text-white">{{ campaign.name }}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">ID: {{ campaign.fb_campaign_id }}</div>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase 
+                            {% if campaign.status == 'ACTIVE' %} bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400
+                            {% else %} bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400 {% endif %}">
+                            {{ campaign.status }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-200">
+                        R$ {{ campaign.total_spend|default:0|floatformat:2 }}
+                    </td>
+                    <td class="px-6 py-4 text-center text-slate-600 dark:text-slate-400">
+                        {{ campaign.total_clicks|default:0 }}
+                    </td>
+                    <td class="px-6 py-4 text-center text-slate-900 dark:text-white font-medium">
+                        {{ campaign.total_conversions|default:0 }}
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="font-bold px-2 py-1 rounded-lg {% if campaign.roas >= 1 %} bg-green-100 text-green-700 dark:bg-green-900/20 dark:text-green-400 {% else %} bg-amber-100 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400 {% endif %}">
+                            {{ campaign.roas|floatformat:2 }}x
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="/admin/marketing/campaign/{{ campaign.id }}/change/" class="text-slate-600 dark:text-slate-400 hover:text-slate-800 font-medium transition">Detalhes</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="px-6 py-12 text-center text-slate-500 dark:text-slate-400 italic">
+                        Nenhuma campanha registrada.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('marketingChart').getContext('2d');
+        const dateFilter = document.getElementById('date-filter');
+        let mktChart;
+
+        async function updateMarketingDashboard() {
+            const days = dateFilter.value;
+            const res = await fetch(`/api/dashboard-summary/?days=${days}`);
+            const data = await res.json();
+            
+            document.getElementById('mkt-total-spend').innerText = `R$ ${data.marketing.spend.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('mkt-avg-roas').innerText = `${data.marketing.roas.toFixed(2)}x`;
+            document.getElementById('mkt-best-camp').innerText = data.marketing.best_campaign;
+
+            if (mktChart) mktChart.destroy();
+            mktChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Investimento (R$)',
+                        data: data.marketing.chart,
+                        borderColor: '#475569',
+                        backgroundColor: 'rgba(71, 85, 105, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { ticks: { callback: (v) => 'R$ ' + v } }
+                    }
+                }
+            });
+        }
+
+        dateFilter.addEventListener('change', updateMarketingDashboard);
+        updateMarketingDashboard();
+    });
+</script>
+{% endblock %}

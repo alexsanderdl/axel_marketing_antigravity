@@ -1,0 +1,202 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- KPI Cards -->
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Investimento Marketing</span>
+            <div class="p-2 bg-blue-500/10 rounded-lg"><svg class="w-5 h-5 text-blue-500 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg></div>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="kpi-marketing-spend">R$ 0,00</h3>
+        <p class="text-xs text-green-600 dark:text-green-400 mt-2 flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+            Dados em tempo real
+        </p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">ROAS Geral</span>
+            <div class="p-2 bg-slate-500/10 rounded-lg"><svg class="w-5 h-5 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="kpi-roas">0.0x</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Retorno sobre investimento
+        </p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Reuniões Realizadas</span>
+            <div class="p-2 bg-green-500/10 rounded-lg"><svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="kpi-meetings">0</h3>
+        <p class="text-xs text-green-600 dark:text-green-400 mt-2 flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Leads qualificados
+        </p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Lucro Líquido</span>
+            <div class="p-2 bg-yellow-500/10 rounded-lg"><svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="kpi-profit">R$ 0,00</h3>
+        <p class="text-xs text-yellow-600 dark:text-yellow-400 mt-2 flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Saldo atual
+        </p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+    <!-- Main Performance Chart -->
+    <div class="lg:col-span-2 bg-white dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <div class="flex items-center justify-between mb-8">
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Tendência de Investimento</h4>
+        </div>
+        <div class="h-80">
+            <canvas id="performanceChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Conversion Funnel -->
+    <div class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-8">Funil de Conversão</h4>
+        <div class="space-y-6">
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-slate-500 dark:text-slate-400">Leads (Cliques)</span>
+                    <span class="text-slate-900 dark:text-white font-medium" id="funnel-clicks">0</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden transition-colors duration-300">
+                    <div class="bg-blue-500 h-full w-[100%]"></div>
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-slate-500 dark:text-slate-400">Conversões FB</span>
+                    <span class="text-slate-900 dark:text-white font-medium" id="funnel-conversions">0</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden transition-colors duration-300">
+                    <div class="bg-slate-500 h-full w-[0%]" id="funnel-conv-bar"></div>
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-slate-500 dark:text-slate-400">Reuniões</span>
+                    <span class="text-slate-900 dark:text-white font-medium" id="funnel-meetings">0</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden transition-colors duration-300">
+                    <div class="bg-green-500 h-full w-[0%]" id="funnel-meet-bar"></div>
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-slate-500 dark:text-slate-400">Vendas</span>
+                    <span class="text-slate-900 dark:text-white font-medium" id="funnel-closed">0</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden transition-colors duration-300">
+                    <div class="bg-yellow-500 h-full w-[0%]" id="funnel-closed-bar"></div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
+            <div class="flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400 text-sm">CAC Médio</span>
+                <span class="text-slate-900 dark:text-white font-bold" id="funnel-cac">R$ 0,00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const dateFilter = document.getElementById('date-filter');
+        let performanceChart;
+
+        async function loadDashboardData() {
+            const days = dateFilter.value;
+            try {
+                const response = await fetch(`/api/dashboard-summary/?days=${days}`);
+                const data = await response.json();
+                
+                // Update KPIs
+                document.getElementById('kpi-marketing-spend').innerText = `R$ ${data.marketing.spend.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                document.getElementById('kpi-roas').innerText = `${data.marketing.roas.toFixed(2)}x`;
+                document.getElementById('kpi-meetings').innerText = data.sales.total;
+                document.getElementById('kpi-profit').innerText = `R$ ${data.finance.profit.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                
+                // Update Funnel
+                document.getElementById('funnel-clicks').innerText = data.marketing.clicks;
+                document.getElementById('funnel-conversions').innerText = data.marketing.conversions;
+                document.getElementById('funnel-meetings').innerText = data.sales.total;
+                document.getElementById('funnel-closed').innerText = data.sales.completed;
+                document.getElementById('funnel-cac').innerText = `R$ ${data.marketing.cac.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                
+                // Update Funnel Progress Bars
+                const clicks = data.marketing.clicks || 1;
+                document.getElementById('funnel-conv-bar').style.width = `${(data.marketing.conversions / clicks * 100).toFixed(0)}%`;
+                document.getElementById('funnel-meet-bar').style.width = `${(data.sales.total / clicks * 100).toFixed(0)}%`;
+                document.getElementById('funnel-closed-bar').style.width = `${(data.sales.completed / clicks * 100).toFixed(0)}%`;
+
+                // Update Chart
+                const isDark = document.documentElement.classList.contains('dark');
+                const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+                const tickColor = isDark ? '#94a3b8' : '#64748b';
+
+                if (performanceChart) performanceChart.destroy();
+
+                performanceChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Investimento Diário (R$)',
+                            data: data.marketing.chart,
+                            borderColor: '#475569',
+                            backgroundColor: 'rgba(71, 85, 105, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#475569'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: (v) => 'R$ ' + v } },
+                            x: { grid: { display: false }, ticks: { color: tickColor } }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+            }
+        }
+
+        // Listen for filter changes
+        dateFilter.addEventListener('change', loadDashboardData);
+
+        // Watch for theme changes
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === "class") {
+                    loadDashboardData();
+                }
+            });
+        });
+        observer.observe(document.documentElement, { attributes: true });
+
+        // Initial load
+        loadDashboardData();
+    });
+</script>
+{% endblock %}

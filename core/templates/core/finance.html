@@ -1,0 +1,124 @@
+{% extends 'core/base.html' %}
+
+{% block header_title %}Gestão Financeira{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Entradas (Receita)</span>
+        <h3 class="text-2xl font-bold text-green-600 dark:text-green-400 mt-1" id="fin-income">R$ 0,00</h3>
+    </div>
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Saídas (Despesas)</span>
+        <h3 class="text-2xl font-bold text-red-600 dark:text-red-400 mt-1" id="fin-expense">R$ 0,00</h3>
+    </div>
+    <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Resultado Líquido</span>
+        <h3 class="text-2xl font-bold text-slate-600 dark:text-slate-400 mt-1" id="fin-profit">R$ 0,00</h3>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm mb-8">
+    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Fluxo de Caixa (Entradas Diárias)</h4>
+    <div class="h-64">
+        <canvas id="financeChart"></canvas>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden transition-colors duration-300">
+    <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Fluxo de Caixa</h3>
+        <a href="/admin/finance/transaction/add/" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Lançar Transação
+        </a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
+                    <th class="px-6 py-4">Data</th>
+                    <th class="px-6 py-4">Categoria</th>
+                    <th class="px-6 py-4">Tipo</th>
+                    <th class="px-6 py-4">Valor</th>
+                    <th class="px-6 py-4">Descrição</th>
+                    <th class="px-6 py-4">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
+                {% for tx in transactions %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                    <td class="px-6 py-4 text-slate-900 dark:text-slate-200 font-medium">{{ tx.date|date:"d/m/Y" }}</td>
+                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400">{{ tx.get_category_display }}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase 
+                            {% if tx.transaction_type == 'income' %} bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400
+                            {% else %} bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 {% endif %}">
+                            {{ tx.get_transaction_type_display }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 font-bold {% if tx.transaction_type == 'income' %} text-green-600 dark:text-green-400 {% else %} text-red-600 dark:text-red-400 {% endif %}">
+                        {% if tx.transaction_type == 'income' %}+{% else %}-{% endif %} R$ {{ tx.amount|floatformat:2 }}
+                    </td>
+                    <td class="px-6 py-4 text-slate-600 dark:text-slate-400">{{ tx.description|truncatechars:30 }}</td>
+                    <td class="px-6 py-4">
+                        <a href="/admin/finance/transaction/{{ tx.id }}/change/" class="text-slate-600 dark:text-slate-400 hover:underline">Detalhes</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="px-6 py-12 text-center text-slate-500 dark:text-slate-400 italic">
+                        Nenhuma transação financeira registrada.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('financeChart').getContext('2d');
+        const dateFilter = document.getElementById('date-filter');
+        let finChart;
+
+        async function updateFinanceDashboard() {
+            const days = dateFilter.value;
+            const res = await fetch(`/api/dashboard-summary/?days=${days}`);
+            const data = await res.json();
+            
+            document.getElementById('fin-income').innerText = `R$ ${data.finance.income.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('fin-expense').innerText = `R$ ${data.finance.expense.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('fin-profit').innerText = `R$ ${data.finance.profit.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+
+            if (finChart) finChart.destroy();
+            finChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Entradas (R$)',
+                        data: data.finance.chart,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { ticks: { callback: (v) => 'R$ ' + v } }
+                    }
+                }
+            });
+        }
+
+        dateFilter.addEventListener('change', updateFinanceDashboard);
+        updateFinanceDashboard();
+    });
+</script>
+{% endblock %}
