@@ -170,3 +170,11 @@ CELERY_TIMEZONE = TIME_ZONE
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
+
+# ─── IA / Groq ───────────────────────────────────────
+import os
+GROQ_API_KEY = os.environ.get(
+    'GROQ_API_KEY',
+    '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'
+)
+GROQ_MODEL = 'llama-3.3-70b-versatile'
