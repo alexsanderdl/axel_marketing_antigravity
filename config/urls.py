@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.auth import views as auth_views
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -43,6 +44,28 @@ urlpatterns = [
     path('login/', login_view, name='login'),
     path('logout/', logout_view, name='logout'),
     path('change-password/', change_password_view, name='change_password'),
+
+    # ── Recuperação de Senha ──────────────────────────────
+    path('recuperar-senha/', auth_views.PasswordResetView.as_view(
+        template_name='registration/password_reset_form.html',
+        email_template_name='registration/password_reset_email.html',
+        html_email_template_name='registration/password_reset_email_html.html',
+        subject_template_name='registration/password_reset_subject.txt',
+        success_url='/recuperar-senha/enviado/',
+    ), name='password_reset'),
+
+    path('recuperar-senha/enviado/', auth_views.PasswordResetDoneView.as_view(
+        template_name='registration/password_reset_done.html',
+    ), name='password_reset_done'),
+
+    path('recuperar-senha/confirmar/<uidb64>/<token>/', auth_views.PasswordResetConfirmView.as_view(
+        template_name='registration/password_reset_confirm.html',
+        success_url='/recuperar-senha/concluido/',
+    ), name='password_reset_confirm'),
+
+    path('recuperar-senha/concluido/', auth_views.PasswordResetCompleteView.as_view(
+        template_name='registration/password_reset_complete.html',
+    ), name='password_reset_complete'),
     path('export-pdf/', export_pdf_report, name='export_pdf'),
     path('api/', include('api.urls')),
     path('api/ai/', include('ai_agent.urls')),

@@ -80,7 +80,7 @@
                 <div>
                     <div class="flex justify-between items-center mb-2">
                         <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Senha</label>
-                        <a href="#" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">Esqueceu?</a>
+                        <a href="/recuperar-senha/" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">Esqueceu?</a>
                     </div>
                     <div class="relative">
                         <input type="password" name="password" id="pwd-input" required autocomplete="current-password"
@@ -96,6 +96,18 @@
                 <div class="flex items-center gap-2.5">
                     <input type="checkbox" id="remember" name="remember" class="w-4 h-4 rounded border-slate-300 text-slate-800 focus:ring-slate-500 cursor-pointer">
                     <label for="remember" class="text-sm text-slate-500 dark:text-slate-400 cursor-pointer select-none">Lembrar neste dispositivo</label>
+                </div>
+
+                <div onclick="fillDev()" title="Clique para preencher automaticamente"
+                    class="cursor-pointer flex items-center gap-3 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 rounded-xl hover:bg-amber-100 dark:hover:bg-amber-900/30 transition group">
+                    <div class="w-7 h-7 rounded-lg bg-amber-400/30 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400">Acesso Dev</p>
+                        <p class="text-xs text-amber-600/80 dark:text-amber-500 truncate">test@teste.com.br &nbsp;·&nbsp; senha: teste</p>
+                    </div>
+                    <svg class="w-4 h-4 text-amber-400 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </div>
 
                 <button type="submit" class="btn-main w-full bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white font-semibold py-4 rounded-xl shadow-lg text-sm mt-2">
@@ -135,6 +147,12 @@
             inp.type = isText ? 'password' : 'text';
             document.getElementById('eye-open').classList.toggle('hidden', !isText);
             document.getElementById('eye-closed').classList.toggle('hidden', isText);
+        }
+
+        function fillDev() {
+            document.querySelector('input[name="username"]').value = 'test@teste.com.br';
+            document.getElementById('pwd-input').value = 'teste';
+            document.querySelector('form').submit();
         }
     </script>
 </body>

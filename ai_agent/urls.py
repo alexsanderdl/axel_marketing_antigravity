@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import ChatAgentView
+from .views import chat_agent_view
 
 urlpatterns = [
-    path('chat/', ChatAgentView.as_view(), name='ai_chat'),
+    path('chat/', chat_agent_view, name='ai_chat'),
 ]

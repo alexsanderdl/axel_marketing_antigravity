@@ -38,19 +38,25 @@ graph TD
 
 ### Instalação
 1. Clone o repositório
-2. Instale as dependências:
+2. Crie um ambiente virtual e ative-o.
+3. Instale as dependências:
    ```bash
    pip install -r requirements.txt
    ```
-3. Execute as migrações:
+4. Crie um arquivo `.env` a partir do `.env.example` e defina sua chave GROQ:
+   ```bash
+   cp .env.example .env
+   ```
+   Edite `.env` e configure `GROQ_API_KEY`.
+5. Execute as migrações:
    ```bash
    python manage.py migrate
    ```
-4. (Opcional) Popule o banco com dados de demonstração:
+6. (Opcional) Popule o banco com dados de demonstração:
    ```bash
    python seed_data.py
    ```
-5. Inicie o servidor:
+7. Inicie o servidor:
    ```bash
    python manage.py runserver
    ```
